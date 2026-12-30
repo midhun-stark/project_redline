@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border-subtle;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #08090c;
+    color: #edf0f5;
+  }
+
+  /* Custom slim scrollbars for an engineering workstation feel */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0d12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #282e3d;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a4257;
+  }
+}
+
+/* Precision range input styling */
+input[type='range'].redline-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #232836;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].redline-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e11d2e;
+  border: 2px solid #edf0f5;
+  box-shadow: 0 0 10px rgba(225, 29, 46, 0.55);
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].redline-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].redline-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e11d2e;
+  border: 2px solid #edf0f5;
+  box-shadow: 0 0 10px rgba(225, 29, 46, 0.55);
+}
+
+input[type='range'].redline-slider.metal::-webkit-slider-thumb {
+  background: #c9cfd9;
+  border-color: #0f1116;
+  box-shadow: 0 0 8px rgba(201, 207, 217, 0.35);
+}
+
+.engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-card {
+  @apply bg-bg-surface border border-border-subtle rounded-lg;
+}
+
+.panel-elevated {
+  @apply bg-bg-elevated border border-border-subtle rounded-lg;
+}
